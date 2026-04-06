@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS target;
+DROP TABLE IF EXISTS indikator;
+DROP TABLE IF EXISTS pohon_kinerja;

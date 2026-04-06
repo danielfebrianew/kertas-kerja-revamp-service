@@ -1,0 +1,168 @@
+{
+  "info": {
+    "name": "Kertas Kerja API",
+    "_postman_id": "kertas-kerja-revamp-backend",
+    "description": "API collection for Kertas Kerja Revamp Backend (Go + Echo v4)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Pohon Kinerja",
+      "item": [
+        {
+          "name": "Get Tematik by Tahun",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pohon-kinerja/tematik/2024",
+              "host": ["{{baseUrl}}"],
+              "path": ["pohon-kinerja", "tematik", "2024"]
+            }
+          }
+        },
+        {
+          "name": "Get Tree by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pohon-kinerja/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["pohon-kinerja", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get OPD Tree",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pohon-kinerja/opd/1.01.0.00.0.00.01.0001/2024",
+              "host": ["{{baseUrl}}"],
+              "path": ["pohon-kinerja", "opd", "1.01.0.00.0.00.01.0001", "2024"]
+            }
+          }
+        },
+        {
+          "name": "Get OPD Strategic Roots",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pohon-kinerja/opd/1.01.0.00.0.00.01.0001/2024/strategic",
+              "host": ["{{baseUrl}}"],
+              "path": ["pohon-kinerja", "opd", "1.01.0.00.0.00.01.0001", "2024", "strategic"]
+            }
+          }
+        },
+        {
+          "name": "Count Pohon Kinerja",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pohon-kinerja/count?kodeOpd=1.01.0.00.0.00.01.0001&tahun=2024",
+              "host": ["{{baseUrl}}"],
+              "path": ["pohon-kinerja", "count"],
+              "query": [
+                { "key": "kodeOpd", "value": "1.01.0.00.0.00.01.0001" },
+                { "key": "tahun", "value": "2024" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Pohon Kinerja",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"parentId\": null,\n  \"namaPohon\": \"Peningkatan Kualitas Layanan\",\n  \"keterangan\": \"Keterangan pohon kinerja\",\n  \"tahun\": 2024,\n  \"jenisPohon\": \"STRATEGIC_OPD\",\n  \"levelPohon\": 4,\n  \"kodeOpd\": \"1.01.0.00.0.00.01.0001\",\n  \"kodePemda\": \"1.01\",\n  \"status\": \"draft\",\n  \"indikators\": [\n    {\n      \"indikator\": \"Persentase kepuasan masyarakat\",\n      \"keterangan\": \"\",\n      \"tahun\": 2024,\n      \"targets\": [\n        {\n          \"nilai\": 85.0,\n          \"satuan\": \"%\",\n          \"tahun\": 2024\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pohon-kinerja",
+              "host": ["{{baseUrl}}"],
+              "path": ["pohon-kinerja"]
+            }
+          }
+        },
+        {
+          "name": "Update Pohon Kinerja",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"parentId\": null,\n  \"namaPohon\": \"Peningkatan Kualitas Layanan (Updated)\",\n  \"keterangan\": \"Keterangan diperbarui\",\n  \"tahun\": 2024,\n  \"jenisPohon\": \"STRATEGIC_OPD\",\n  \"levelPohon\": 4,\n  \"kodeOpd\": \"1.01.0.00.0.00.01.0001\",\n  \"kodePemda\": \"1.01\",\n  \"status\": \"approved\",\n  \"indikators\": [\n    {\n      \"id\": 1,\n      \"indikator\": \"Persentase kepuasan masyarakat\",\n      \"keterangan\": \"\",\n      \"tahun\": 2024,\n      \"targets\": [\n        {\n          \"id\": 1,\n          \"nilai\": 90.0,\n          \"satuan\": \"%\",\n          \"tahun\": 2024\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pohon-kinerja/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["pohon-kinerja", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Pohon Kinerja",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pohon-kinerja/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["pohon-kinerja", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Indikator",
+      "item": [
+        {
+          "name": "Delete Indikator",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/indikator/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["indikator", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Target",
+      "item": [
+        {
+          "name": "Delete Target",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/target/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["target", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

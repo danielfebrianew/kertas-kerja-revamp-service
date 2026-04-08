@@ -24,3 +24,12 @@ func Updated[T any](data T) ApiResponse[T] {
 func Deleted() ApiResponse[any] {
 	return ApiResponse[any]{Status: http.StatusOK, Message: "Data berhasil dihapus", Data: nil}
 }
+
+// Swagger-compatible type aliases (generics not supported in swag annotations).
+type ApiResponseAny = ApiResponse[any]
+type ApiResponseTree = ApiResponse[TreeResponse]
+type ApiResponseTreeList = ApiResponse[[]TreeResponse]
+type ApiResponseTematik = ApiResponse[TematikWrapper]
+type ApiResponseDetail = ApiResponse[DetailResponse]
+type ApiResponseOpdTree = ApiResponse[OpdTreeResponse]
+type ApiResponseCountPohon = ApiResponse[CountPohonResponse]

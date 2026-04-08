@@ -23,7 +23,7 @@ func NewPohonKinerjaHandler(service *service.PohonKinerjaService) *PohonKinerjaH
 // @Summary      Get Tree by ID
 // @Tags         1. Pohon Kinerja
 // @Param        id   path      int  true  "Pohon Kinerja ID"
-// @Success      200  {object}  dto.ApiResponse[dto.TreeResponse]
+// @Success      200  {object}  dto.ApiResponseTree
 // @Failure      400  {object}  map[string]any
 // @Failure      404  {object}  map[string]any
 // @Router       /pohon-kinerja/{id} [get]
@@ -43,7 +43,7 @@ func (h *PohonKinerjaHandler) GetTreeById(c echo.Context) error {
 // @Summary      Get All Tematik (Root Level) by Tahun
 // @Tags         1. Pohon Kinerja
 // @Param        tahun  path      int  true  "Tahun"
-// @Success      200    {object}  dto.ApiResponse[dto.TematikWrapper]
+// @Success      200    {object}  dto.ApiResponseTematik
 // @Router       /pohon-kinerja/tematik/{tahun} [get]
 func (h *PohonKinerjaHandler) GetTematik(c echo.Context) error {
 	tahun, err := strconv.Atoi(c.Param("tahun"))
@@ -63,7 +63,7 @@ func (h *PohonKinerjaHandler) GetTematik(c echo.Context) error {
 // @Accept       json
 // @Produce      json
 // @Param        body  body      dto.PohonKinerjaRequest  true  "Request body"
-// @Success      201   {object}  dto.ApiResponse[dto.DetailResponse]
+// @Success      201   {object}  dto.ApiResponseDetail
 // @Failure      400   {object}  map[string]any
 // @Router       /pohon-kinerja [post]
 func (h *PohonKinerjaHandler) Create(c echo.Context) error {
@@ -88,7 +88,7 @@ func (h *PohonKinerjaHandler) Create(c echo.Context) error {
 // @Produce      json
 // @Param        id    path      int                      true  "Pohon Kinerja ID"
 // @Param        body  body      dto.PohonKinerjaRequest  true  "Request body"
-// @Success      200   {object}  dto.ApiResponse[dto.DetailResponse]
+// @Success      200   {object}  dto.ApiResponseDetail
 // @Failure      400   {object}  map[string]any
 // @Failure      404   {object}  map[string]any
 // @Router       /pohon-kinerja/{id} [put]
@@ -115,7 +115,7 @@ func (h *PohonKinerjaHandler) Update(c echo.Context) error {
 // @Summary      Delete Pohon Kinerja
 // @Tags         1. Pohon Kinerja
 // @Param        id   path      int  true  "Pohon Kinerja ID"
-// @Success      200  {object}  dto.ApiResponse[any]
+// @Success      200  {object}  dto.ApiResponseAny
 // @Failure      404  {object}  map[string]any
 // @Router       /pohon-kinerja/{id} [delete]
 func (h *PohonKinerjaHandler) Delete(c echo.Context) error {
@@ -134,7 +134,7 @@ func (h *PohonKinerjaHandler) Delete(c echo.Context) error {
 // @Tags         1. Pohon Kinerja
 // @Param        kodeOpd  path      string  true  "Kode OPD"
 // @Param        tahun    path      int     true  "Tahun"
-// @Success      200      {object}  dto.ApiResponse[dto.OpdTreeResponse]
+// @Success      200      {object}  dto.ApiResponseOpdTree
 // @Failure      404      {object}  map[string]any
 // @Router       /pohon-kinerja/opd/{kodeOpd}/{tahun} [get]
 func (h *PohonKinerjaHandler) GetOpdTree(c echo.Context) error {
@@ -155,7 +155,7 @@ func (h *PohonKinerjaHandler) GetOpdTree(c echo.Context) error {
 // @Tags         1. Pohon Kinerja
 // @Param        kodeOpd  path      string  true  "Kode OPD"
 // @Param        tahun    path      int     true  "Tahun"
-// @Success      200      {object}  dto.ApiResponse[[]dto.TreeResponse]
+// @Success      200      {object}  dto.ApiResponseTreeList
 // @Router       /pohon-kinerja/opd/{kodeOpd}/{tahun}/strategic [get]
 func (h *PohonKinerjaHandler) GetStrategicList(c echo.Context) error {
 	kodeOpd := c.Param("kodeOpd")
@@ -175,7 +175,7 @@ func (h *PohonKinerjaHandler) GetStrategicList(c echo.Context) error {
 // @Tags         1. Pohon Kinerja
 // @Param        kodeOpd  query     string  true  "Kode OPD"
 // @Param        tahun    query     int     true  "Tahun"
-// @Success      200      {object}  dto.ApiResponse[dto.CountPohonResponse]
+// @Success      200      {object}  dto.ApiResponseCountPohon
 // @Router       /pohon-kinerja/count [get]
 func (h *PohonKinerjaHandler) CountPohon(c echo.Context) error {
 	kodeOpd := c.QueryParam("kodeOpd")

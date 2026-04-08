@@ -1,8 +1,7 @@
 package config
 
 import (
-	"strings"
-
+	"github.com/joho/godotenv"
 	"github.com/spf13/viper"
 )
 
@@ -20,28 +19,18 @@ type DatabaseConfig struct {
 }
 
 func Load() (*Config, error) {
-	viper.SetConfigName("config")
-	viper.SetConfigType("yaml")
-	viper.AddConfigPath(".")
+	_ = godotenv.Load()
 
-	viper.SetEnvKeyReplacer(strings.NewReplacer(".", "_"))
 	viper.AutomaticEnv()
 
-	// Defaults
-	viper.SetDefault("server.port", ":8080")
-
-	if err := viper.ReadInConfig(); err != nil {
-		if _, ok := err.(viper.ConfigFileNotFoundError); !ok {
-			return nil, err
-		}
-	}
+	viper.SetDefault("SERVER_PORT", ":8080")
 
 	return &Config{
 		Server: ServerConfig{
-			Port: viper.GetString("server.port"),
+			Port: viper.GetString("SERVER_PORT"),
 		},
 		Database: DatabaseConfig{
-			DSN: viper.GetString("database.dsn"),
+			DSN: viper.GetString("DATABASE_DSN"),
 		},
 	}, nil
 }

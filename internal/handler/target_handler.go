@@ -24,7 +24,7 @@ func NewTargetHandler(service *service.TargetService) *TargetHandler {
 // @Description  Deletes a target permanently
 // @Tags         3. Target Kinerja
 // @Param        id   path      int  true  "Target ID"
-// @Success      200  {object}  dto.ApiResponse[any]
+// @Success      200  {object}  dto.ApiResponseAny
 // @Failure      404  {object}  map[string]any
 // @Router       /target/{id} [delete]
 func (h *TargetHandler) Delete(c echo.Context) error {

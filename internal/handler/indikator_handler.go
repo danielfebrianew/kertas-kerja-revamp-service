@@ -24,7 +24,7 @@ func NewIndikatorHandler(service *service.IndikatorService) *IndikatorHandler {
 // @Description  Deletes an indicator permanently
 // @Tags         2. Indikator Kinerja
 // @Param        id   path      int  true  "Indikator ID"
-// @Success      200  {object}  dto.ApiResponse[any]
+// @Success      200  {object}  dto.ApiResponseAny
 // @Failure      404  {object}  map[string]any
 // @Router       /indikator/{id} [delete]
 func (h *IndikatorHandler) Delete(c echo.Context) error {
